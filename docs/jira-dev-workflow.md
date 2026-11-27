@@ -10,7 +10,7 @@ summary.md/PDF, Jira comments) is written in plain Spanish for the Spanish-speak
 team. Everything else — chat with the user, halt/failure reports, task labels — stays in
 English.
 
-**Version:** 0.7.0
+**Version:** 0.8.0
 **Dependencies:** `skills`, `python-suite`, `latex-tools` (all auto-enabled on install)
 
 Every shared skill has a task-specific `Review Checklist` that agents complete before
@@ -39,8 +39,9 @@ the same unique routing phrases.
 |---|---|
 | `git-devops-conventions` | `skills/git-devops-conventions/SKILL.md` |
 | `atlassian-jira-mcp` | `skills/atlassian-jira-mcp/SKILL.md` |
+| `mr-bot` | `skills/mr-bot/SKILL.md` — user-invoked (`/mr-bot`): validate, rebase onto the target (default `develop`), re-run checks, push, then create and optionally approve a GitLab MR through the web UI in Orca's browser, for when `glab` and API tokens are blocked |
 
-Both agents above invoke these — the branch-name/author-email regexes and Atlassian MCP
+Both agents above invoke the first two — the branch-name/author-email regexes and Atlassian MCP
 gotchas live here once, not duplicated per agent. The commit-message regex is **not**
 one of them: it's owned by `commit-message-generator` in the base `skills` plugin
 (`plugins/skills/skills/commit-message-generator/SKILL.md`), which `jira-git-committer`

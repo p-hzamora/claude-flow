@@ -46,7 +46,9 @@ applicable item before reporting skill-scoped work done.
   checks lint/tests, reconciles the diff against the ticket), plus two skills the agents
   invoke: `git-devops-conventions` (the branch-name/author-email regexes below)
   and `atlassian-jira-mcp` (site disambiguation, credentials, the REST fallbacks for
-  attaching/creating issues, transitions, comments). The commit-message regex is owned
+  attaching/creating issues, transitions, comments), plus `mr-bot` (user-invoked: rebase,
+  check, push, and create a GitLab MR through Orca's browser when `glab` is blocked).
+  The commit-message regex is owned
   by `skills`' `commit-message-generator`, not by `git-devops-conventions` — see below.
   Depends on `skills`, `python-suite`, and `latex-tools`. Its required Phase 6
   ticket-closeout Markdown follows the C4 model structure (Context/Container/Component/
