@@ -13,6 +13,16 @@ Load the browser guide before the browser steps: `orca skills get orca-cli` and
 `orca skills get orca-cli --reference references/browser.md`. Pass `--page
 <browserPageId>` on every browser command.
 
+## Related skills
+
+Every regex this procedure must satisfy is owned elsewhere; invoke those skills instead
+of restating their patterns:
+
+- `/skills:commit-message-generator` - the commit-message regex. Every commit you create
+  and the MR title must match it (title-only, no body, no footer).
+- `git-devops-conventions` - branch-name and commit-author-email regexes.
+- `atlassian-jira-mcp` - the Jira site used for ticket links.
+
 ## Inputs from the invocation
 
 - **Target branch:** `develop` unless the user's phrase names another (`test`,
