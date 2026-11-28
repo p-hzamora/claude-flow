@@ -1,9 +1,9 @@
 ---
-name: mr-bot
-description: Get finished local work into a GitLab merge request when `glab` and GitLab API tokens are blocked - validate, rebase onto the target, re-run checks, push, then create (and, when asked and allowed, approve) the MR by driving the GitLab web UI in Orca's embedded browser. Use when the user says "use /mr-bot", "push the changes to develop", or "open an MR for this branch" in a repo whose origin is on gitlab.com.
+name: mr-robot
+description: Get finished local work into a GitLab merge request when `glab` and GitLab API tokens are blocked - validate, rebase onto the target, re-run checks, push, then create (and, when asked and allowed, approve) the MR by driving the GitLab web UI in Orca's embedded browser. Use when the user says "use /mr-robot", "push the changes to develop", or "open an MR for this branch" in a repo whose origin is on gitlab.com.
 ---
 
-# mr-bot
+# mr-robot
 
 Procedure for turning committed local work into a GitLab merge request through the web
 UI. `glab` and API tokens are blocked by the company, so the MR is created by driving
