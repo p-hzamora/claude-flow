@@ -21,7 +21,9 @@ of restating their patterns:
 - `/skills:commit-message-generator` - the commit-message regex. Every commit you create
   and the MR title must match it (title-only, no body, no footer).
 - `git-devops-conventions` - branch-name and commit-author-email regexes.
-- `atlassian-jira-mcp` - the Jira site used for ticket links.
+
+Jira itself is not used: only the Jira key (from the branch name or the user) is needed,
+for the branch name and the commit/MR title scope.
 
 ## Inputs from the invocation
 
@@ -58,13 +60,9 @@ of restating their patterns:
    - Remote branch exists (rebased history):
      `git push --force-with-lease=<source>:<sha from ls-remote> origin HEAD:refs/heads/<source>`.
    Never plain `--force`.
-7. **Write the MR text** to a file in the scratchpad:
-   - Title: conventional, matching `commit-message-generator`'s pattern, with the Jira
-     key as scope when one exists, e.g. `feat(EVA-1498): <summary>`.
-   - Description (Markdown): changes, notes for consumers, verification results from
-     step 5, the Jira link when a key exists
-     (`https://stidea-atlantis.atlassian.net/browse/<KEY>`, per `atlassian-jira-mcp`),
-     ending with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+7. **Write the MR title**: conventional, matching `commit-message-generator`'s pattern,
+   with the Jira key as scope when one exists, e.g. `feat(EVA-1498): <summary>`. The
+   description is written in step 10 from the project's MR template.
 8. **Open the new-MR form.** Derive `<namespace>/<project>` from the origin URL
    (`git@gitlab.com:<ns>/<proj>.git` or `https://gitlab.com/<ns>/<proj>.git`; the
    namespace may contain subgroups), then:
@@ -74,8 +72,14 @@ of restating their patterns:
    report `passkeyRequest`), stop and ask the user to sign in in that tab, then
    continue. Never type or handle credentials.
 10. **Fill and submit.** `snapshot --interactive`, then fill the title with `fill
-    --value` and the description with `fill --value-stdin < <file>`. If the description
-    is the rich-text editor, switch it to plain-text/Markdown editing first. Check
+    --value`. For the description, click "Switch to plain text editing" if the
+    rich-text editor is shown, then read the project's default MR template (prefilled,
+    in Spanish) from its textarea:
+    `orca exec --page <id> --command "eval \"document.querySelector('#merge_request_description').value\""`.
+    Fill that template's sections in Spanish (changes, notes for consumers, the
+    verification results from step 5), keeping its headings and order; do not replace
+    it with free-form text. Write the result to a file in the scratchpad and fill the
+    textarea with `fill --value-stdin < <file>`. Check
     "Delete source branch" or "Squash commits" only if the user asked. Click "Create
     merge request", then `wait --fn "/\/-\/merge_requests\/\d+/.test(location.pathname)"`
     and read the MR URL from the result (or `tab current --json`). If GitLab shows an
