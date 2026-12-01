@@ -5,7 +5,7 @@ description: Operational knowledge for working with this team's Atlassian Jira v
 
 # Site disambiguation
 
-`mcp__claude_ai_Atlassian_MCP__getAccessibleAtlassianResources` can return more than one accessible site. Use the one matching this team's real tracker (`stidea-atlantis.atlassian.net`). A near-empty `eva-project.atlassian.net` decoy sandbox can also appear and will 404 every real ticket with a "does not exist or you do not have permission" error that reads like a permissions problem. Never pick by name similarity to the project key — pick the real tracker explicitly.
+`mcp__claude_ai_Atlassian_MCP__getAccessibleAtlassianResources` can return more than one accessible site. Use the one matching this team's real tracker (`st-tecnologia.atlassian.net`, cloudId `b8e0fcf5-9d20-42fc-ad65-e7369fd1eb9e`) and pass that `cloudId` on every call. A near-empty `eva-project.atlassian.net` decoy sandbox can also appear and will 404 every real ticket with a "does not exist or you do not have permission" error that reads like a permissions problem. Never pick by name similarity to the project key — pick the real tracker explicitly.
 
 # Credentials
 
