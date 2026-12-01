@@ -100,7 +100,8 @@ jira-dev-workflow  --depends on-->  skills
 
 ## Not bundled
 
-- **Atlassian MCP server** — `jira-dev-workflow` calls `mcp__atlassian__*` tools directly.
+- **Atlassian MCP server** — `jira-dev-workflow` calls the `claude.ai Atlassian MCP` connector's
+  `mcp__claude_ai_Atlassian_MCP__*` tools directly (not the deprecated `Atlassian Rovo` V1 one).
   Each teammate must configure and authenticate their own Atlassian MCP connection;
   this marketplace does not install or configure it.
 
