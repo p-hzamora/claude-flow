@@ -10,7 +10,7 @@ applicable item before reporting skill-scoped work done.
 ## Plugins
 
 - **skills** — cross-cutting, language-agnostic skills reused across plugins:
-  `grill-with-context`, `commit-message-generator`, `claude-sdk-expert`, `graphify`,
+  `grill-with-context`, `claude-sdk-expert`, `graphify`,
   `api-rest-designer`, `git-worktree-management` (safe, deterministic Git worktree
   lifecycle management), `sdd-workflow` (stack-agnostic SDD orchestration methodology
   with one isolated, planning-ID-bound worktree per implementation task — any stack
@@ -40,7 +40,7 @@ applicable item before reporting skill-scoped work done.
   - Skills: `ddd-hexagonal-python` (the framework-agnostic DDD foundation: bounded-context-first DDD/CQRS, ports/adapters topology, composition root, `raised`-based error model, the interface adapter contract, and single-service, modular-monolith, and microservice deployment shapes), `ddd-interface-fastapi` (FastAPI delivery on that foundation), `ddd-interface-cli` (Typer CLI delivery on that foundation, including agent-facing design), `fastapi-async-patterns` (including typed application state and request access), `sqlalchemy-orm`,
     `python-syntax` (the single source of truth for Python language and style rules), `pytest`, `pytest-coverage`
   - No Jira coupling. Depends on `skills` (for `sdd-workflow` plus the general ones).
-- **jira-dev-workflow** — `jira-dev-workflow` + `jira-git-committer` +
+- **jira-dev-workflow** — `jira-dev-workflow` (commits through the `git-commit` skill, then pushes) +
   `jira-tech-lead-reviewer` (read-only branch review: resolves the ticket from the
   branch name, delegates DDD/SOLID/CQRS compliance to `ddd-reviewer`/`fastapi-reviewer`,
   checks lint/tests, reconciles the diff against the ticket), plus two skills the agents
@@ -48,8 +48,8 @@ applicable item before reporting skill-scoped work done.
   and `atlassian-jira-mcp` (site disambiguation, credentials, the REST fallbacks for
   attaching/creating issues, transitions, comments), plus `mr-robot` (user-invoked: rebase,
   check, push, and create a GitLab MR through Orca's browser when `glab` is blocked).
-  The commit-message regex is owned
-  by `skills`' `commit-message-generator`, not by `git-devops-conventions` — see below.
+  The commit-message rules are owned
+  by the external `commit-cli` CLI (`git-commit` skill), not by `git-devops-conventions` — see below.
   Depends on `skills`, `python-suite`, and `latex-tools`. Its required Phase 6
   ticket-closeout Markdown follows the C4 model structure (Context/Container/Component/
   Code, text sections only, no diagrams), is preserved as the canonical source, and is
@@ -112,12 +112,12 @@ exactly one copy of each in the whole repo:
 
 - **Branch name** and **commit author email** — owned by the `git-devops-conventions`
   skill (`plugins/jira-dev-workflow/skills/git-devops-conventions/SKILL.md`).
-  `jira-dev-workflow.md` and `jira-git-committer.md` both invoke it rather than each
-  carrying their own copy.
-- **Commit message** — owned by the `commit-message-generator` skill
-  (`plugins/skills/skills/commit-message-generator/SKILL.md`, base `skills` plugin,
-  used outside the Jira flow too). `jira-git-committer` invokes it both to generate
-  and to validate titles.
+  `jira-dev-workflow.md` and `mr-robot` invoke it rather than each carrying their own
+  copy.
+- **Commit message** — owned by the `commit-cli` CLI and its `git-commit` skill
+  (external; install per the commit_cli README's install instructions (https://github.com/p-hzamora/commit_cli#install)).
+  `jira-dev-workflow` invokes it to plan, validate, and create commits. There is no
+  fallback: without `commit-cli`, install it.
 
 If DevOps changes one, edit it at its owning skill only.
 

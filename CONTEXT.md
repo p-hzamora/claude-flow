@@ -121,4 +121,4 @@ _Avoid_: using "module" for a Python file or a bounded context.
 ## Flagged ambiguities
 
 - "suite" vs "bundle" — resolved above: both collapse into **Plugin**. Don't introduce either as a new structural term in future docs.
-- The non-negotiable regexes (branch name, commit message, commit author email) are currently duplicated in both `jira-dev-workflow.md` and `jira-git-committer.md` — the README already flags this ("If DevOps changes these, update both files in the same commit"). Not yet resolved into a single source of truth; candidate for extraction into a shared skill.
+- The non-negotiable regexes now each have one owner: branch name and commit author email in the `git-devops-conventions` skill, commit message in the external `commit-cli` CLI (`git-commit` skill).

@@ -62,7 +62,7 @@ do not duplicate the Claude agent body or a skill's procedure.
 - **Before extracting, `grep -r` the exact string across the whole repo, not just the
   plugin you're editing.** A pattern duplicated inside one plugin may already have a
   canonical home in another (e.g. the commit-message regex was duplicated in
-  `jira-dev-workflow` *and* separately owned by `commit-message-generator` in the base
+  `jira-dev-workflow` *and* separately owned by a skill in the base
   `skills` plugin — a plugin-local extraction would have created a third copy instead of
   fixing the drift). If a canonical source already exists elsewhere, point at it instead
   of creating a new one — prefer the `skills` plugin as the owner when the knowledge
@@ -137,7 +137,7 @@ Enforced by DevOps in CI, used across `jira-dev-workflow`. Two owners:
 
 - Branch name + commit author email — `git-devops-conventions` skill
   (`plugins/jira-dev-workflow/skills/git-devops-conventions/SKILL.md`).
-- Commit message — `commit-message-generator` skill
-  (`plugins/skills/skills/commit-message-generator/SKILL.md`, base `skills` plugin).
+- Commit message — the `commit-cli` CLI and its `git-commit` skill (external; install per
+  the commit_cli README: https://github.com/p-hzamora/commit_cli#install).
 
 Don't inline a copy of either anywhere else — point at the owning skill.
