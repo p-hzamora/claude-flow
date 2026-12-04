@@ -49,7 +49,7 @@ blocks the run; do not fall back to a shared checkout.
 
 After validation and integration, set the run to `reviewing` and present the
 evidence to the user. Only after the user explicitly approves may the
-orchestrator use `commit-message-generator` for the staged change proposal,
+orchestrator use the `git-commit` skill (`commit-cli`) for the staged change proposal,
 commit in the assigned worktree, and delegate clean removal to
 `git-worktree-expert`. Create `summary.md` only after the workflow is `done` or
 `blocked`.

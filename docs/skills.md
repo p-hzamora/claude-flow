@@ -2,7 +2,7 @@
 
 Cross-cutting, language-agnostic skills reused across the other plugins in this marketplace.
 
-**Version:** 2.1.0
+**Version:** 3.0.0
 **Dependencies:** none
 
 Every shared skill has a task-specific `Review Checklist` that agents complete before
@@ -66,7 +66,6 @@ that path is the only directory where the requesting agent performs the task's w
 | Skill | Path |
 |---|---|
 | `grill-with-context` | `skills/grill-with-context/SKILL.md` — rounds/frontier interview grounded in the target repo's `CONTEXT.md`/`CONTEXT-MAP.md` and `docs/adr/` (soft dependency, degrades gracefully if absent); writes resolved glossary terms and hard-to-reverse decisions back to those files as the session progresses |
-| `commit-message-generator` | `skills/commit-message-generator/SKILL.md` |
 | `claude-sdk-expert` | `skills/claude-sdk-expert/SKILL.md` |
 | `graphify` | `skills/graphify/SKILL.md` |
 | `api-rest-designer` | `skills/api-rest-designer/SKILL.md` |

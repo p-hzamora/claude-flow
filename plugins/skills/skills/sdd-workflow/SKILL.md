@@ -98,7 +98,7 @@ reported reason and do not start source-changing work on a shared checkout.
 
 At closeout, keep the run in `reviewing` until the user has checked the
 implementation and explicitly approves a commit. Then invoke
-`commit-message-generator` to propose the staged-file grouping and title(s),
+the `git-commit` skill (`commit-cli`) to propose the staged-file grouping and title(s),
 obtain the required review of those proposals, commit within the assigned
 worktree, and delegate removal to `git-worktree-expert`. Removal is ordinary,
 non-force cleanup only after the expert reports the worktree clean. Do not
