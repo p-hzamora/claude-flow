@@ -1,8 +1,8 @@
 # jira-dev-workflow
 
 End-to-end Jira ticket workflow: read ticket via Atlassian MCP, create compliant git
-branch, scope with `/grill-with-context`, hand off to `sdd-python-orchestrator`, commit/push via
-`jira-git-committer`, close out in Jira. Also ships `jira-tech-lead-reviewer` for
+branch, scope with `/grill-with-context`, hand off to `sdd-python-orchestrator`, commit via the
+`git-commit` skill (`commit-cli`) and push, close out in Jira. Also ships `jira-tech-lead-reviewer` for
 read-only branch review.
 
 **Language:** all Jira-bound content (new issue/subtask title+description, the Phase 6
@@ -10,7 +10,7 @@ summary.md/PDF, Jira comments) is written in plain Spanish for the Spanish-speak
 team. Everything else — chat with the user, halt/failure reports, task labels — stays in
 English.
 
-**Version:** 1.1.0
+**Version:** 2.0.0
 **Dependencies:** `skills`, `python-suite`, `latex-tools` (all auto-enabled on install)
 
 Every shared skill has a task-specific `Review Checklist` that agents complete before
@@ -30,7 +30,6 @@ the same unique routing phrases.
 | Agent | Path | Codex routing phrases |
 |---|---|---|
 | `jira-dev-workflow` | `agents/jira-dev-workflow.md` | `deliver a Jira ticket`; `close a Jira issue` |
-| `jira-git-committer` | `agents/jira-git-committer.md` | `commit ticket changes`; `validate a conventional commit` |
 | `jira-tech-lead-reviewer` | `agents/jira-tech-lead-reviewer.md` — read-only branch review for tech leads: resolves the ticket from the branch name, delegates DDD/SOLID/CQRS compliance to `ddd-reviewer` (and `fastapi-reviewer` when the API layer changed), checks lint (`ruff check .` only, never `format`/`--fix`) and tests, then reconciles the diff against the Jira ticket — any code-vs-ticket discrepancy is asked back to the user, never assumed | `review a ticket branch`; `perform a premerge ticket audit` |
 
 ## Skills
@@ -41,11 +40,10 @@ the same unique routing phrases.
 | `atlassian-jira-mcp` | `skills/atlassian-jira-mcp/SKILL.md` |
 | `mr-robot` | `skills/mr-robot/SKILL.md` — user-invoked (`/mr-robot`): validate, rebase onto the target (default `develop`), re-run checks, push, then create and optionally approve a GitLab MR through the web UI in Orca's browser, for when `glab` and API tokens are blocked |
 
-Both agents above invoke the first two — the branch-name/author-email regexes and Atlassian MCP
+The agents above invoke the first two — the branch-name/author-email regexes and Atlassian MCP
 gotchas live here once, not duplicated per agent. The commit-message regex is **not**
-one of them: it's owned by `commit-message-generator` in the base `skills` plugin
-(`plugins/skills/skills/commit-message-generator/SKILL.md`), which `jira-git-committer`
-already invokes to generate titles — `git-devops-conventions` deliberately doesn't carry
+one of them: it's owned by the `git-commit` skill shipped with the `commit-cli` CLI
+(install it per the commit_cli README's install instructions (https://github.com/p-hzamora/commit_cli#install)), which `jira-dev-workflow` invokes in Phase 5 — `git-devops-conventions` deliberately doesn't carry
 a second copy of that pattern.
 
 Phase 6 writes the C4-structured Spanish Markdown summary as its canonical editorial

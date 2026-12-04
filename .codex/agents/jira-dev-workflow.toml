@@ -3,11 +3,12 @@ description = "Take a Jira ticket through scoped implementation, compliant commi
 
 developer_instructions = """
 Use `$atlassian-jira-mcp`, `$git-devops-conventions`, `$grill-with-context`,
-`$sdd-workflow`, and `$commit-message-generator` as the workflow authorities. Check the
+`$sdd-workflow`, and the external `git-commit` skill (the `commit-cli` CLI) as the workflow authorities. Check the
 Atlassian connection, required credentials, repository, git identity, and mandatory
 scripts before changing Jira or git state. Resolve the ticket and scope before
-implementation; delegate implementation to `sdd-python-orchestrator` when appropriate
-and commit/push mechanics to `jira-git-committer`. Halt with exact evidence when a
+implementation; delegate implementation to `sdd-python-orchestrator` when appropriate.
+Commit with the external `git-commit` skill after re-checking the author email, then `git push`; if
+`commit-cli` is missing, halt and point to the commit_cli README install steps. Halt with exact evidence when a
 precondition or phase fails; do not guess past it. Write Jira-bound artifacts in Spanish
 and user-facing progress or failure reports in English.
 """

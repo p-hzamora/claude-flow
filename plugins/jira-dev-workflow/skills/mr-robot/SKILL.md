@@ -18,8 +18,9 @@ Load the browser guide before the browser steps: `orca skills get orca-cli` and
 Every regex this procedure must satisfy is owned elsewhere; invoke those skills instead
 of restating their patterns:
 
-- `/skills:commit-message-generator` - the commit-message regex. Every commit you create
-  and the MR title must match it (title-only, no body, no footer).
+- `git-commit` (the `commit-cli` CLI; if missing, install it per the commit_cli README:
+  https://github.com/p-hzamora/commit_cli#install) - the commit-message rules. Every commit
+  you create and the MR title must pass `commit-cli check` (title-only, no body, no footer).
 - `git-devops-conventions` - branch-name and commit-author-email regexes.
 
 Jira itself is not used: only the Jira key (from the branch name or the user) is needed,
@@ -37,7 +38,7 @@ for the branch name and the commit/MR title scope.
 
 1. **Preconditions.** Inside a Git repo whose `git remote get-url origin` host is
    `gitlab.com`; stop otherwise. If the working tree has uncommitted changes, commit
-   them with the `commit-message-generator` skill (title-only commits, no body, no
+   them with the `git-commit` skill (title-only commits, no body, no
    footer, no Co-Authored-By).
 2. **Validate** with the `git-devops-conventions` skill, using its exact regexes and
    methods (branch with `re.fullmatch`, author email of every commit to push with
@@ -60,7 +61,7 @@ for the branch name and the commit/MR title scope.
    - Remote branch exists (rebased history):
      `git push --force-with-lease=<source>:<sha from ls-remote> origin HEAD:refs/heads/<source>`.
    Never plain `--force`.
-7. **Write the MR title**: conventional, matching `commit-message-generator`'s pattern,
+7. **Write the MR title**: conventional, passing `commit-cli check`,
    with the Jira key as scope when one exists, e.g. `feat(EVA-1498): <summary>`. The
    description is written in step 10 from the project's MR template.
 8. **Open the new-MR form.** Derive `<namespace>/<project>` from the origin URL

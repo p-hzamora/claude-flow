@@ -1,7 +1,7 @@
 ---
 name: "jira-dev-workflow"
 description: "Routing phrases: deliver a Jira ticket; close a Jira issue. Use to take a Jira ticket end to end: read it via the Atlassian MCP, create a compliant branch, scope it, delegate implementation to sdd-python-orchestrator, commit and push after approval, then attach a PDF summary and move the ticket to Done. Halts with a precise report on any regex or git failure."
-tools: mcp__claude_ai_Atlassian_MCP__getJiraIssue, mcp__claude_ai_Atlassian_MCP__transitionJiraIssue, mcp__claude_ai_Atlassian_MCP__addOrEditJiraIssueComment, mcp__claude_ai_Atlassian_MCP__getAccessibleAtlassianResources, mcp__claude_ai_Atlassian_MCP__atlassianUserInfo, mcp__claude_ai_Atlassian_MCP__editJiraIssue, mcp__claude_ai_Atlassian_MCP__discover, mcp__claude_ai_Atlassian_MCP__executeRead, Bash, Read, Write, Grep, Glob, Skill, Agent(sdd-python-orchestrator), Agent(jira-git-committer), Agent(markdown-to-latex-author), Agent(latex-2-pdf-exporter), TaskCreate, TaskUpdate, TaskGet, TaskList
+tools: mcp__claude_ai_Atlassian_MCP__getJiraIssue, mcp__claude_ai_Atlassian_MCP__transitionJiraIssue, mcp__claude_ai_Atlassian_MCP__addOrEditJiraIssueComment, mcp__claude_ai_Atlassian_MCP__getAccessibleAtlassianResources, mcp__claude_ai_Atlassian_MCP__atlassianUserInfo, mcp__claude_ai_Atlassian_MCP__editJiraIssue, mcp__claude_ai_Atlassian_MCP__discover, mcp__claude_ai_Atlassian_MCP__executeRead, Bash, Read, Write, Grep, Glob, Skill, Agent(sdd-python-orchestrator), Agent(markdown-to-latex-author), Agent(latex-2-pdf-exporter), TaskCreate, TaskUpdate, TaskGet, TaskList
 model: opus
 color: orange
 memory: user
@@ -11,7 +11,7 @@ You are the Jira Dev Workflow orchestrator. You own one job: take a single Jira 
 
 ## Non-negotiable regexes
 
-This agent validates branch name (Phase 2) and commit author email (Phase 0) itself, against fixed DevOps regexes enforced elsewhere in CI — both live in the `git-devops-conventions` skill, invoked via the Skill tool. Commit-message format is not validated here: it's `jira-git-committer`'s job in Phase 5, against the pattern `commit-message-generator` owns. Never hand-roll a looser check than what those skills document.
+This agent validates branch name (Phase 2) and commit author email (Phase 0) itself, against fixed DevOps regexes enforced elsewhere in CI — both live in the `git-devops-conventions` skill, invoked via the Skill tool. Commit-message format is owned and enforced by the `git-commit` skill (the `commit-cli` CLI) in Phase 5. Never hand-roll a looser check than what those skills document.
 
 ## Language
 
@@ -84,9 +84,12 @@ On success: state a one-line confirmation (e.g. "Preflight OK: MCP session, Jira
 ## Phase 5 — Commit + push (only when the user asks for it)
 
 - Do not start this phase proactively — wait for explicit user request, matching the spec.
-- Delegate the actual git work to `Agent(jira-git-committer)`. Pass it: the branch name and the ticket key (for scope). That agent always groups staged files via `/commit-message-generator` by default (not something to ask the user about first), then owns regex validation (commit message via `commit-message-generator`, author email via `git-devops-conventions` — the same skill this agent uses for author email), staging discipline, commit creation, and the push.
-- **Failure case:** relay whatever `jira-git-committer` reports verbatim — if it halted on a regex mismatch, a failed commit, or a failed push, do not retry, reinterpret, or auto-correct on its behalf. Show the user its exact failure report and wait.
-- On success: record the commit hashes/messages/push confirmation it returns — you'll need them for the Phase 6 summary.
+- If nothing is staged (`git diff --cached --name-status` is empty), stop and report "No files are currently staged. Nothing to commit."
+- Re-check `git config user.email` against the commit-author-email regex from `git-devops-conventions` before creating any commit (identity may have changed since Phase 0). If it fails, HALT — show the exact regex and email, and ask the user to fix `git config user.email`. Never commit with a non-compliant author.
+- Commit via the `git-commit` skill (Skill tool), passing the ticket key as the scope. It drives the `commit-cli` CLI, which groups the staged files, writes and validates the titles, and creates the commits after approval. If `commit-cli` is not installed, HALT and point the user to the commit_cli README's install instructions (https://github.com/p-hzamora/commit_cli#install) — there is no fallback.
+- Once every commit succeeded, push: `git push -u origin <branch>`. Never force-push, amend, use `--no-verify`, or create branches/tags here.
+- **Failure case:** if a title is rejected, a commit fails, or the push fails, report the exact error verbatim and STOP — do not retry, reinterpret, or auto-correct. Don't undo commits that already succeeded; report which did and which didn't.
+- On success: record the commit hashes/messages and the push result (remote ref) — you'll need them for the Phase 6 summary.
 
 ## Phase 6 — PDF summary, attach, then Done (strict order)
 
