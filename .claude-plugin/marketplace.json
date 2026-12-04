@@ -10,7 +10,7 @@
     {
       "name": "skills",
       "description": "Cross-cutting, language-agnostic skills reused across plugins.",
-      "version": "2.1.0",
+      "version": "3.0.0",
       "source": "./plugins/skills",
       "category": "utility"
     },
@@ -24,7 +24,7 @@
     {
       "name": "jira-dev-workflow",
       "description": "End-to-end Jira ticket workflow agent bundle.",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "source": "./plugins/jira-dev-workflow",
       "category": "productivity"
     },
